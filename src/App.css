@@ -24,6 +24,7 @@
   font-weight: bold;
   font-style: italic;
   color: orange;
+  font-family: "Playwrite AU SA Guides", cursive;
 }
 .login-form {
   display: flex;
@@ -89,4 +90,12 @@
   font-weight: bold;
   font-style: italic;
   color: orange;
+}
+
+.material-symbols-outlined {
+  font-variation-settings:
+  'FILL' 0,
+  'wght' 400,
+  'GRAD' 0,
+  'opsz' 24
 }

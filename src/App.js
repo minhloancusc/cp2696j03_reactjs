@@ -6,6 +6,7 @@ import Home from "./Home";
 import UserDetail from "./UserDetail";
 import NotFound from "./NotFound";
 import AITools from "./AITools";
+import UserPic from "./UserPic";
 
 
 function App() {
@@ -13,6 +14,7 @@ function App() {
     {
       name: "Cuban",
       pic: "https://images.unsplash.com/photo-1618641986557-1ecd230959aa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8cHJvZmlsZXxlbnwwfHwwfHw%3D&w=1000&q=80",
+      bio: "Employee experience (EX) is the overall journey and set of perceptions an employee forms from hiring to departure, shaped by daily interactions, tools, culture, and policie"
     },
     {
       name: "Spencer",
@@ -43,6 +45,7 @@ function App() {
         <Route path="/ai-tools" element={<AITools />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
+      <UserPic />
     </div>
   );
 }
