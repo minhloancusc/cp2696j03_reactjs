@@ -19,7 +19,7 @@ function SlideImage() {
           setCount(count - 1);
         }
       }
-    }, 1000);
+    }, 5000);
 
     return () => clearInterval(temp);
   }, [count, flag]);
@@ -27,6 +27,8 @@ function SlideImage() {
     <div>
       <h1>Slide Images</h1>
       <h1>{count}</h1>
+      <img src="/images/hinh1.jpg" style={{width:"300px"}}/> <br/>
+      <img src={`/images/hinh${count}.jpg`} style={{width:"300px"}}/>
     </div>
   );
 }
