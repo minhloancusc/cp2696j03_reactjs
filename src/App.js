@@ -1,20 +1,25 @@
 import logo from "./logo.svg";
 import "./App.css";
 import UserList from "./UserList";
-import { Link, Routes,Route,Navigate } from "react-router-dom";
+import { Link, Routes, Route, Navigate } from "react-router-dom";
 import Home from "./Home";
 import UserDetail from "./UserDetail";
 import NotFound from "./NotFound";
 import AITools from "./AITools";
 import UserPic from "./UserPic";
-
+import Counter3 from "./Counter3";
+import Timer from "./Timer";
+import { useState } from "react";
+import AIQuote from "./AIQuote";
+import AIGenerator from "./AIGenerator";
+import SlideImage from "./SlideImage";
 
 function App() {
   const userList = [
     {
       name: "Cuban",
       pic: "https://images.unsplash.com/photo-1618641986557-1ecd230959aa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8cHJvZmlsZXxlbnwwfHwwfHw%3D&w=1000&q=80",
-      bio: "Employee experience (EX) is the overall journey and set of perceptions an employee forms from hiring to departure, shaped by daily interactions, tools, culture, and policie"
+      bio: "Employee experience (EX) is the overall journey and set of perceptions an employee forms from hiring to departure, shaped by daily interactions, tools, culture, and policie",
     },
     {
       name: "Spencer",
@@ -29,12 +34,13 @@ function App() {
       pic: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1YL7IWSvSffFXEed6IsUDha2DDypFDtFPkWp7aQYvFoGTxf8p-wurFl_s&s=10",
     },
   ];
+  const [show, setShow] = useState(false);
   return (
     <div className="App">
-      <nav className="nav-list">        
+      <nav className="nav-list">
         <Link to="/">Home</Link>
-        <Link to="/users">Users</Link> 
-        <Link to="/ai-tools">AI Tools</Link>        
+        <Link to="/users">Users</Link>
+        <Link to="/ai-tools">AI Tools</Link>
         <a href="/users">Users with anchor</a>
       </nav>
       <Routes>
@@ -46,6 +52,14 @@ function App() {
         <Route path="*" element={<NotFound />} />
       </Routes>
       <UserPic />
+      <Counter3 />
+      <button onClick={() => setShow(true)}>Start</button>
+      <button onClick={() => setShow(false)}>Stop</button>
+      {show ? <Timer /> : null}
+
+      <AIQuote />
+      <AIGenerator />
+      <SlideImage />
     </div>
   );
 }
