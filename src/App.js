@@ -9,32 +9,38 @@ import AITools from "./AITools";
 import UserPic from "./UserPic";
 import Counter3 from "./Counter3";
 import Timer from "./Timer";
-import { useState } from "react";
+import { useState,useEffect } from "react";
 import AIQuote from "./AIQuote";
 import AIGenerator from "./AIGenerator";
 import SlideImage from "./SlideImage";
 
 function App() {
-  const userList = [
-    {
-      name: "Cuban",
-      pic: "https://images.unsplash.com/photo-1618641986557-1ecd230959aa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8cHJvZmlsZXxlbnwwfHwwfHw%3D&w=1000&q=80",
-      bio: "Employee experience (EX) is the overall journey and set of perceptions an employee forms from hiring to departure, shaped by daily interactions, tools, culture, and policie",
-    },
-    {
-      name: "Spencer",
-      pic: "https://images.unsplash.com/photo-1529665253569-6d01c0eaf7b6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NHx8cHJvZmlsZXxlbnwwfHwwfHw%3D&w=1000&q=80",
-    },
-    {
-      name: "Robert",
-      pic: "https://hips.hearstapps.com/hmg-prod/images/gettyimages-2165950545-69600af8c9b0d.jpg?crop=0.670xw:1.00xh;0.134xw,0&resize=1120:*",
-    },
-    {
-      name: "Einstein",
-      pic: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1YL7IWSvSffFXEed6IsUDha2DDypFDtFPkWp7aQYvFoGTxf8p-wurFl_s&s=10",
-    },
-  ];
+  // const userList = [
+  //   {
+  //     name: "Cuban",
+  //     pic: "https://images.unsplash.com/photo-1618641986557-1ecd230959aa?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NXx8cHJvZmlsZXxlbnwwfHwwfHw%3D&w=1000&q=80",
+  //     bio: "Employee experience (EX) is the overall journey and set of perceptions an employee forms from hiring to departure, shaped by daily interactions, tools, culture, and policie",
+  //   },
+  //   {
+  //     name: "Spencer",
+  //     pic: "https://images.unsplash.com/photo-1529665253569-6d01c0eaf7b6?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxzZWFyY2h8NHx8cHJvZmlsZXxlbnwwfHwwfHw%3D&w=1000&q=80",
+  //   },
+  //   {
+  //     name: "Robert",
+  //     pic: "https://hips.hearstapps.com/hmg-prod/images/gettyimages-2165950545-69600af8c9b0d.jpg?crop=0.670xw:1.00xh;0.134xw,0&resize=1120:*",
+  //   },
+  //   {
+  //     name: "Einstein",
+  //     pic: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ1YL7IWSvSffFXEed6IsUDha2DDypFDtFPkWp7aQYvFoGTxf8p-wurFl_s&s=10",
+  //   },
+  // ];
   const [show, setShow] = useState(false);
+  const [userList, setUserList] = useState([]);
+  useEffect(() => {
+    fetch("https://68365c23664e72d28e408c5d.mockapi.io/users")
+      .then((data) => data.json())
+      .then((userList) => setUserList(userList));
+  }, []);
   return (
     <div className="App">
       <nav className="nav-list">
@@ -51,7 +57,7 @@ function App() {
         <Route path="/ai-tools" element={<AITools />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
-      <UserPic />
+      {/* <UserPic />
       <Counter3 />
       <button onClick={() => setShow(true)}>Start</button>
       <button onClick={() => setShow(false)}>Stop</button>
@@ -59,7 +65,7 @@ function App() {
 
       <AIQuote />
       <AIGenerator />
-      <SlideImage />
+      <SlideImage /> */}
     </div>
   );
 }
