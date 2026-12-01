@@ -1,9 +1,11 @@
+import {useNavigate} from "react-router-dom"
 import User from "./User";
 function UserList({ users }) {  
+  const navigate = useNavigate();
   const deleteUser = (id) => {
     fetch(`https://68365c23664e72d28e408c5d.mockapi.io/users/${id}`, {
       method: "DELETE",
-    }).then((data) => data.json());
+    }).then((data) => data.json()).then(() => navigate("/users"));
   };
   return (
     <div className="user-list-container">
