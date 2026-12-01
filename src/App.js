@@ -13,6 +13,7 @@ import { useState,useEffect } from "react";
 import AIQuote from "./AIQuote";
 import AIGenerator from "./AIGenerator";
 import SlideImage from "./SlideImage";
+import { AddUser } from "./AddUser";
 
 function App() {
   // const userList = [
@@ -46,6 +47,7 @@ function App() {
       <nav className="nav-list">
         <Link to="/">Home</Link>
         <Link to="/users">Users</Link>
+        <Link to="/users/add">Add User</Link>
         <Link to="/ai-tools">AI Tools</Link>
         <a href="/users">Users with anchor</a>
       </nav>
@@ -56,6 +58,7 @@ function App() {
         <Route path="/users/:id" element={<UserDetail users={userList} />} />
         <Route path="/ai-tools" element={<AITools />} />
         <Route path="*" element={<NotFound />} />
+        <Route path="/users/add" element={<AddUser />} />
       </Routes>
       {/* <UserPic />
       <Counter3 />
