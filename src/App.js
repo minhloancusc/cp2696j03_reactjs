@@ -14,6 +14,7 @@ import AIQuote from "./AIQuote";
 import AIGenerator from "./AIGenerator";
 import SlideImage from "./SlideImage";
 import { AddUser } from "./AddUser";
+import { AddAIContent } from "./AddAIContent";
 
 function App() {
   // const userList = [
@@ -49,6 +50,7 @@ function App() {
         <Link to="/users">Users</Link>
         <Link to="/users/add">Add User</Link>
         <Link to="/ai-tools">AI Tools</Link>
+        <Link to="/ai-addcontent">AddAIContent</Link>
         <a href="/users">Users with anchor</a>
       </nav>
       <Routes>
@@ -57,9 +59,11 @@ function App() {
         <Route path="/people" element={<Navigate replace to="/users" />} />
         <Route path="/users/:id" element={<UserDetail users={userList} />} />
         <Route path="/ai-tools" element={<AITools />} />
+        <Route path="/ai-addcontent" element={<AddAIContent />} />
         <Route path="*" element={<NotFound />} />
         <Route path="/users/add" element={<AddUser />} />
       </Routes>
+      
       {/* <UserPic />
       <Counter3 />
       <button onClick={() => setShow(true)}>Start</button>
