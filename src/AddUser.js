@@ -25,7 +25,7 @@ export function AddUser() {
     },
     validationSchema: userValidationSchema,
   });
-  const addUser = () => {}
+  const addUser = () => {};
 
   // const addUser = () => {
   //   const newUser = {name, pic, bio };
@@ -46,23 +46,29 @@ export function AddUser() {
           onBlur={formik.handleBlur}
           name="name"
           type="text"
-          placeholder="Name"
-          required
+          placeholder="Name"         
         />
+        {formik.touched.name && formik.errors.name ? (
+          <p>{formik.errors.name}</p>          
+        ) : null}        
         <input
           onChange={formik.handleChange}
           name="pic"
           type="text"
-          placeholder="Profile Pic Url"
-          required
+          placeholder="Profile Pic Url"          
         />
+        {formik.touched.pic && formik.errors.pic ? (
+          <p>{formik.errors.pic}</p>
+        ) : null}
         <input
           onChange={formik.handleChange}
           name="bio"
           type="text"
-          placeholder="Bio"
-          required
+          placeholder="Bio"         
         />
+        {formik.touched.bio && formik.errors.bio ? (
+          <p>{formik.errors.bio}</p>
+        ) : null}
         <button onClick={addUser}>Add user</button>
         <p>Errors</p>
         <pre>{JSON.stringify(formik.errors)}</pre>
