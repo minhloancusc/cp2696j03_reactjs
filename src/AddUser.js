@@ -1,40 +1,72 @@
 import { useState } from "react";
-import {useNavigate} from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import { useFormik } from "formik";
+import { object, string } from "yup";
+
+const userValidationSchema = object({
+  name: string().required(),
+  pic: string().url().required(),
+  bio: string().min(10).required(),
+});
 
 export function AddUser() {
   const [name, setName] = useState("");
   const [pic, setPic] = useState("");
   const [bio, setBio] = useState("");
   const navigate = useNavigate();
-  const addUser = () => {
-    const newUser = { name, pic, bio };
-    console.log(newUser);
-    fetch(`https://68365c23664e72d28e408c5d.mockapi.io/users`, {
-      method: "POST",
-      body: JSON.stringify(newUser),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    }).then(() => navigate("/users"));
-  };
+  const formik = useFormik({
+    initialValues: {
+      name: "",
+      pic: "",
+      bio: "",
+    },
+    onSubmit: (values) => {
+      console.log(values);
+    },
+    validationSchema: userValidationSchema,
+  });
+  const addUser = () => {}
+
+  // const addUser = () => {
+  //   const newUser = {name, pic, bio };
+  //   console.log(newUser);
+  //   fetch(`https://68365c23664e72d28e408c5d.mockapi.io/users`, {
+  //     method: "POST",
+  //     body: JSON.stringify(newUser),
+  //     headers: {
+  //       "Content-Type": "application/json",
+  //     },
+  //   }).then(() => navigate("/users"));
+  // };
   return (
     <div className="add-user-form">
-      <input
-        onChange={(event) => setName(event.target.value)}
-        type="text"
-        placeholder="Name"
-      />
-      <input
-        onChange={(event) => setPic(event.target.value)}
-        type="text"
-        placeholder="Profile Pic Url"
-      />
-      <input
-        onChange={(event) => setBio(event.target.value)}
-        type="text"
-        placeholder="Bio"
-      />
-      <button onClick={addUser}>Add user</button>
+      <form onSubmit={formik.handleSubmit} className="add-user-form">
+        <input
+          onChange={formik.handleChange}
+          onBlur={formik.handleBlur}
+          name="name"
+          type="text"
+          placeholder="Name"
+          required
+        />
+        <input
+          onChange={formik.handleChange}
+          name="pic"
+          type="text"
+          placeholder="Profile Pic Url"
+          required
+        />
+        <input
+          onChange={formik.handleChange}
+          name="bio"
+          type="text"
+          placeholder="Bio"
+          required
+        />
+        <button onClick={addUser}>Add user</button>
+        <p>Errors</p>
+        <pre>{JSON.stringify(formik.errors)}</pre>
+      </form>
     </div>
   );
 }
