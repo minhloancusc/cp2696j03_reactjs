@@ -22,14 +22,21 @@ export function AddUser() {
     },
     onSubmit: (values) => {
       console.log(values);
+      fetch(`https://68365c23664e72d28e408c5d.mockapi.io/users`, {
+      method: "POST",
+      body: JSON.stringify(values),
+      headers: {
+        "Content-Type": "application/json",
+      },
+    }).then(() => navigate("/users"));
     },
     validationSchema: userValidationSchema,
   });
-  const addUser = () => {};
+  //const addUser = () => {};
 
   // const addUser = () => {
   //   const newUser = {name, pic, bio };
-  //   console.log(newUser);
+  //   console.log("New User: "+ newUser);
   //   fetch(`https://68365c23664e72d28e408c5d.mockapi.io/users`, {
   //     method: "POST",
   //     body: JSON.stringify(newUser),
@@ -69,7 +76,7 @@ export function AddUser() {
         {formik.touched.bio && formik.errors.bio ? (
           <p>{formik.errors.bio}</p>
         ) : null}
-        <button onClick={addUser}>Add user</button>
+        <input type="submit" value={"Submit"} />
         <p>Errors</p>
         <pre>{JSON.stringify(formik.errors)}</pre>
       </form>
