@@ -15,6 +15,7 @@ import AIGenerator from "./AIGenerator";
 import SlideImage from "./SlideImage";
 import { AddUser } from "./AddUser";
 import { AddAIContent } from "./AddAIContent";
+import { AIRequest } from "./AIRequest";
 
 function App() {
   // const userList = [
@@ -51,6 +52,7 @@ function App() {
         <Link to="/users/add">Add User</Link>
         <Link to="/ai-tools">AI Tools</Link>
         <Link to="/ai-addcontent">AddAIContent</Link>
+        <Link to="/ai-request">AI Request</Link>
         <a href="/users">Users with anchor</a>
       </nav>
       <Routes>
@@ -59,6 +61,7 @@ function App() {
         <Route path="/people" element={<Navigate replace to="/users" />} />
         <Route path="/users/:id" element={<UserDetail users={userList} />} />
         <Route path="/ai-tools" element={<AITools />} />
+        <Route path="/ai-request" element={<AIRequest />} />
         <Route path="/ai-addcontent" element={<AddAIContent />} />
         <Route path="*" element={<NotFound />} />
         <Route path="/users/add" element={<AddUser />} />
